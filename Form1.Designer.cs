@@ -37,6 +37,10 @@ namespace FileReorderWindows
             this.rbStripLeadingChars = new System.Windows.Forms.RadioButton();
             this.numericUpDownCharsToStrip = new System.Windows.Forms.NumericUpDown();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.rbReplaceChars = new System.Windows.Forms.RadioButton();
+            this.lblReplaceWith = new System.Windows.Forms.Label();
+            this.txtReplace1 = new System.Windows.Forms.TextBox();
+            this.txtReplace2 = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownCharsToStrip)).BeginInit();
             this.SuspendLayout();
             // 
@@ -136,11 +140,48 @@ namespace FileReorderWindows
             this.openFileDialog1.ReadOnlyChecked = true;
             this.openFileDialog1.SupportMultiDottedExtensions = true;
             // 
+            // rbReplaceChars
+            // 
+            this.rbReplaceChars.AutoSize = true;
+            this.rbReplaceChars.Location = new System.Drawing.Point(12, 108);
+            this.rbReplaceChars.Name = "rbReplaceChars";
+            this.rbReplaceChars.Size = new System.Drawing.Size(65, 17);
+            this.rbReplaceChars.TabIndex = 8;
+            this.rbReplaceChars.Text = "Replace";
+            this.rbReplaceChars.UseVisualStyleBackColor = true;
+            // 
+            // lblReplaceWith
+            // 
+            this.lblReplaceWith.AutoSize = true;
+            this.lblReplaceWith.Location = new System.Drawing.Point(161, 110);
+            this.lblReplaceWith.Name = "lblReplaceWith";
+            this.lblReplaceWith.Size = new System.Drawing.Size(26, 13);
+            this.lblReplaceWith.TabIndex = 9;
+            this.lblReplaceWith.Text = "with";
+            // 
+            // txtReplace1
+            // 
+            this.txtReplace1.Location = new System.Drawing.Point(83, 105);
+            this.txtReplace1.Name = "txtReplace1";
+            this.txtReplace1.Size = new System.Drawing.Size(72, 20);
+            this.txtReplace1.TabIndex = 10;
+            // 
+            // txtReplace2
+            // 
+            this.txtReplace2.Location = new System.Drawing.Point(193, 107);
+            this.txtReplace2.Name = "txtReplace2";
+            this.txtReplace2.Size = new System.Drawing.Size(86, 20);
+            this.txtReplace2.TabIndex = 11;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(291, 492);
+            this.Controls.Add(this.txtReplace2);
+            this.Controls.Add(this.txtReplace1);
+            this.Controls.Add(this.lblReplaceWith);
+            this.Controls.Add(this.rbReplaceChars);
             this.Controls.Add(this.numericUpDownCharsToStrip);
             this.Controls.Add(this.rbStripLeadingChars);
             this.Controls.Add(this.rbRenameByCreatedTime);
@@ -168,6 +209,10 @@ namespace FileReorderWindows
 		private System.Windows.Forms.RadioButton rbStripLeadingChars;
 		private System.Windows.Forms.NumericUpDown numericUpDownCharsToStrip;
 		private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.RadioButton rbReplaceChars;
+        private System.Windows.Forms.Label lblReplaceWith;
+        private System.Windows.Forms.TextBox txtReplace1;
+        private System.Windows.Forms.TextBox txtReplace2;
 	}
 }
 

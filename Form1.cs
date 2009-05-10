@@ -80,6 +80,10 @@ namespace FileReorderWindows
                     {
                         StripCharsFromBeginningOfFileName(openFileDialog1.FileNames);
                     }
+                    else if (rbReplaceChars.Checked)
+                    {
+                        ReplaceCharsInFileName(openFileDialog1.FileNames);
+                    }
                     else
                     {
                         Log(LogLevel.Warn, "There was nothing specified to do!");
@@ -97,6 +101,46 @@ namespace FileReorderWindows
                 btnGo.Enabled = true;
                 this.Enabled = true;
                 txtFileList.Clear();
+            }
+        }
+
+        private void ReplaceCharsInFileName(string[] fileNames)
+        {
+            string currentExecutingAssemblyName = Assembly.GetExecutingAssembly().GetName().Name + ".exe";
+            foreach (string fileName in fileNames)
+            {
+                try
+                {
+                    if (fileName != string.Empty)
+                    {
+                        FileInfo f = new FileInfo(fileName);
+                        //				Console.WriteLine("Name is : {0}", f.Name);
+                        //				Console.WriteLine("Length of the file is : {0}", f.Length);
+                        //				Console.WriteLine("Creation time is : {0}", f.CreationTime);
+                        //				Console.WriteLine("Attributes of the file are : {0}",
+                        //				f.Attributes.ToString());
+
+                        string s = Directory.GetCurrentDirectory();
+                        if (f.Name.ToLower() != currentExecutingAssemblyName.ToLower())
+                        {
+                            if (fileName.Contains(txtReplace1.Text))
+                            {
+                                string newFileName = f.Name.Replace(txtReplace1.Text, txtReplace2.Text);
+
+                                f.MoveTo(f.DirectoryName + "\\" + newFileName);
+                                Log(LogLevel.Info, "File moved: " + f.Name);
+                            }
+                            else
+                            {
+                                Log(LogLevel.Info, "Replace string not found in file " + f.Name);
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log(LogLevel.Warn, "Could not move file: " + ex.Message);
+                }
             }
         }
 
