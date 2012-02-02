@@ -127,7 +127,7 @@ namespace FileReorderWindows
                             {
                                 string newFileName = f.Name.Replace(txtReplace1.Text, txtReplace2.Text);
 
-                                f.MoveTo(f.DirectoryName + "\\" + newFileName);
+                                f.MoveTo(f.DirectoryName + Path.DirectorySeparatorChar + newFileName);
                                 Log(LogLevel.Info, "File moved: " + f.Name);
                             }
                             else
@@ -168,7 +168,7 @@ namespace FileReorderWindows
                             {
                                 string newFileName = f.Name.Substring((int)numericUpDownCharsToStrip.Value);
 
-                                f.MoveTo(f.DirectoryName + "\\" + newFileName);
+                                f.MoveTo(f.DirectoryName + Path.DirectorySeparatorChar + newFileName);
                                 Log(LogLevel.Info, "File moved: " + f.Name);
                             }
                             else
@@ -222,7 +222,7 @@ namespace FileReorderWindows
 
                             string filePrefix = time.ToString("yyyyMMddhhmmss-");
 
-                            f.MoveTo(f.DirectoryName + "\\" + filePrefix + f.Name);
+                            f.MoveTo(f.DirectoryName + Path.DirectorySeparatorChar + filePrefix + f.Name);
                             Log(LogLevel.Info, "File moved: " + f.Name);
                         }
                     }
