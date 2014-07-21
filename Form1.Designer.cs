@@ -50,10 +50,10 @@ namespace FileReorderWindows
             this.rbRenameByModifiedTime.Checked = true;
             this.rbRenameByModifiedTime.Location = new System.Drawing.Point(12, 39);
             this.rbRenameByModifiedTime.Name = "rbRenameByModifiedTime";
-            this.rbRenameByModifiedTime.Size = new System.Drawing.Size(208, 17);
+            this.rbRenameByModifiedTime.Size = new System.Drawing.Size(234, 17);
             this.rbRenameByModifiedTime.TabIndex = 0;
             this.rbRenameByModifiedTime.TabStop = true;
-            this.rbRenameByModifiedTime.Text = "Append filename with the time modified";
+            this.rbRenameByModifiedTime.Text = "Prefix filename with the date-time MODIFIED";
             this.rbRenameByModifiedTime.UseVisualStyleBackColor = true;
             // 
             // btnGo
@@ -100,9 +100,9 @@ namespace FileReorderWindows
             this.rbRenameByCreatedTime.AutoSize = true;
             this.rbRenameByCreatedTime.Location = new System.Drawing.Point(12, 62);
             this.rbRenameByCreatedTime.Name = "rbRenameByCreatedTime";
-            this.rbRenameByCreatedTime.Size = new System.Drawing.Size(205, 17);
+            this.rbRenameByCreatedTime.Size = new System.Drawing.Size(233, 17);
             this.rbRenameByCreatedTime.TabIndex = 5;
-            this.rbRenameByCreatedTime.Text = "Append filename with the time created";
+            this.rbRenameByCreatedTime.Text = "Prefix filename with the date-time CREATED";
             this.rbRenameByCreatedTime.UseVisualStyleBackColor = true;
             // 
             // rbStripLeadingChars
